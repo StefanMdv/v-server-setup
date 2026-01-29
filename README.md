@@ -13,8 +13,20 @@ This README documents the step-by-step setup of a V-Server. The goal is to estab
 
 ---
 
-## 1. Generate an SSH key **locally**
+## Table of contents
 
+1. [Generate an SSH key locally](#1-generate-an-ssh-key-locally)
+2. [Add the public key to the server](#2-add-the-public-key-to-the-server)
+3. [Test SSH key login](#3-test-ssh-key-login)
+4. [Disable password-based login](#4-disable-password-based-login)
+5. [NGINX install](#5-nginx-install)
+6. [Testing the reachability of the Web Server and configuration](#6-testing-the-reachability-of-the-web-server-and-configuration)
+
+---
+
+## 1. Generate an SSH key locally
+
+> [!WARNING] 
 > The SSH key pair used to access the server must be generated **on the local machine**, not on the server.
 
 ```bash
@@ -31,7 +43,7 @@ ssh-keygen -t ed25519
 The public key must be added to the user's `authorized_keys` file on the server.
 
 ```bash
-ssh-copy-id -i `~/.ssh/id_ed25519`(or your custom location) user@SERVER_IP
+ssh-copy-id -i `~/.ssh/id_ed25519`(or your custom location) <user>@<server_ip>
 ```
 
 Verify permissions:
@@ -45,14 +57,15 @@ cat ~/.ssh/authorized_keys
 ## 3. Test SSH key login
 
 ```bash
-ssh user@SERVER_IP
+ssh <user>@<server_ip>
 ```
 
 ---
 
 ## 4. Disable password-based login
 
-> Only perform this step **after** verifying that SSH key login works correctly.
+> [!WARNING]
+> Only perform this step after verifying that SSH key login works correctly.
 
 ### Edit SSH configuration
 
@@ -97,6 +110,7 @@ systemctl status nginx.service
 
 ## 6. Testing the reachability of the Web Server and configuration
 
+> [!NOTE]
 > Go to your browser and enter the IP Address of your server. If it is successfull you need to see now the welcome page of nginx.
 
 ### After the configuration of the Webserver
@@ -142,7 +156,7 @@ Follow these steps to reconfigure the ngnx installation on your cloud vm:
     save and exit the editor.
 
     4. Restart the `nginx` service with: `sudo service nginx restart`
-        - Open your browser with `localhost:8081` to see your configured alternative start page for the ngnx webserver.
+        - Open your browser with `<your_ip>:8081` to see your configured alternative start page for the ngnx webserver.
 
     ## Git and GitHub configuration
 
@@ -157,8 +171,8 @@ Follow these steps to reconfigure the ngnx installation on your cloud vm:
     Global
 
     ```bash
-    git config --global user.name "your username"
-    git config --global user.email "your_email@example.com"
+    git config --global user.name "<your username>"
+    git config --global user.email "<your_email@example.com>@<your email address>"
     ```
 
     Check:
